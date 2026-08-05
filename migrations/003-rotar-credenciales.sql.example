@@ -1,0 +1,38 @@
+-- ═══════════════════════════════════════════════════════════════════════
+-- 003 — Rotación de credenciales para PRODUCCIÓN
+-- ═══════════════════════════════════════════════════════════════════════
+--
+-- Las contraseñas del seed (002-seed.sql) son PÚBLICAS (admin123 / barbero123
+-- / cliente123) y están en git. ANTES de salir a producción hay que
+-- reemplazarlas.
+--
+-- CÓMO USAR ESTE ARCHIVO:
+--   1. Genera un hash por cada cuenta con contraseñas NUEVAS y fuertes:
+--        php bin/generar-hash-password.php 'TuNuevaClaveAdmin'
+--        php bin/generar-hash-password.php 'TuNuevaClaveBarbero'
+--   2. Pega cada hash en el UPDATE correspondiente abajo (reemplaza <HASH_*>).
+--   3. Ejecuta SOLO estos UPDATE en la BD de producción:
+--        mysql -u barberia_app -p barberia < migrations/003-rotar-credenciales.sql
+--   4. Renombra tu copia rellenada SIN el .example, y NO la subas a git
+--      (contiene los hashes reales). El .gitignore ya ignora *.sql fuera de
+--      migrations/, pero por seguridad bórrala tras ejecutarla.
+--
+-- Este archivo .example NO contiene secretos y sí puede versionarse.
+-- ═══════════════════════════════════════════════════════════════════════
+
+-- Admin
+UPDATE users
+   SET password_hash = '<HASH_ADMIN>'
+ WHERE email = 'admin@barberia.local';
+
+-- Barbero(s) — repite por cada barbero con acceso al panel
+UPDATE users
+   SET password_hash = '<HASH_BARBERO>'
+ WHERE email = 'barbero1@barberia.local';
+
+-- Cliente demo: en producción, mejor ELIMINARLO que rotarlo
+-- (los clientes reales se registran solos).
+-- DELETE FROM customers WHERE email = 'cliente@barberia.local';
+
+-- Verificación (debe devolver los emails con hash nuevo, sin errores):
+SELECT id, email, LEFT(password_hash, 7) AS algo FROM users;

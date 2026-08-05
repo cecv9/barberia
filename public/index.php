@@ -162,14 +162,39 @@ $routes($router);
 try {
     $response = $router->dispatch($request);
 } catch (\Throwable $e) {
-    $response = $debug
-        ? \Barberia\Shared\Infrastructure\Http\Response::json([
-            'error'   => $e->getMessage(),
-            'file'    => $e->getFile(),
-            'line'    => $e->getLine(),
-            'trace'   => $e->getTraceAsString(),
-        ], 500)
-        : \Barberia\Shared\Infrastructure\Http\Response::error('Error interno del servidor', 500);
+    // SIEMPRE registrar el error real en el log del servidor (aunque en
+    // producción no se muestre al cliente): sin esto, un 500 en producción
+    // sería invisible para quien mantiene el sistema.
+    error_log(sprintf(
+        '[500] %s en %s:%d — %s',
+        get_class($e),
+        $e->getFile(),
+        $e->getLine(),
+        $e->getMessage()
+    ));
+
+    if ($debug) {
+        // Desarrollo: traza completa para depurar.
+        $response = \Barberia\Shared\Infrastructure\Http\Response::json([
+            'error' => $e->getMessage(),
+            'file'  => $e->getFile(),
+            'line'  => $e->getLine(),
+            'trace' => $e->getTraceAsString(),
+        ], 500);
+    } else {
+        // Producción: página HTML amable, SIN detalles internos.
+        $html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">'
+            . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            . '<title>Error — Sistema Barbería</title>'
+            . '<style>body{font-family:system-ui,sans-serif;background:#0A0A0F;color:#E2E4EA;'
+            . 'display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}'
+            . '.c{max-width:28rem;padding:2rem}h1{font-size:3rem;margin:0}p{color:#9498A8}'
+            . 'a{color:#3B82F6;text-decoration:none}</style></head><body><div class="c">'
+            . '<h1>500</h1><p>Ocurrió un error inesperado. Ya quedó registrado y lo revisaremos.</p>'
+            . '<p><a href="/">Volver al inicio</a></p></div></body></html>';
+
+        $response = \Barberia\Shared\Infrastructure\Http\Response::html($html, 500);
+    }
 }
 
 $response->send();

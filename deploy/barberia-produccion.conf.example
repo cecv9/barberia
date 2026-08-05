@@ -1,0 +1,63 @@
+# ═══════════════════════════════════════════════════════════════════════
+# VirtualHost de PRODUCCIÓN para Apache — Sistema Barbería
+# ═══════════════════════════════════════════════════════════════════════
+# Copia a /etc/apache2/sites-available/barberia.conf, ajusta el dominio y
+# las rutas de los certificados, luego:
+#     sudo a2enmod ssl headers rewrite
+#     sudo a2ensite barberia
+#     sudo apache2ctl configtest && sudo systemctl reload apache2
+#
+# Para el certificado TLS gratuito (Let's Encrypt) ver 09-checklist-produccion.md.
+# ═══════════════════════════════════════════════════════════════════════
+
+# ── 1. HTTP (puerto 80): redirige TODO a HTTPS ──────────────────────────
+<VirtualHost *:80>
+    ServerName  tudominio.com
+    ServerAlias www.tudominio.com
+
+    # Redirección permanente a HTTPS (301).
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</VirtualHost>
+
+# ── 2. HTTPS (puerto 443): la aplicación ────────────────────────────────
+<VirtualHost *:443>
+    ServerName  tudominio.com
+    ServerAlias www.tudominio.com
+
+    # IMPORTANTE: el DocumentRoot apunta a public/, NO a la raíz del proyecto.
+    # Así src/, config/, migrations/, .env quedan FUERA del alcance web.
+    DocumentRoot /var/www/html/barberia/public
+
+    <Directory /var/www/html/barberia/public>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    # ── Certificado TLS (rellenado por certbot) ─────────────────────────
+    SSLEngine on
+    SSLCertificateFile      /etc/letsencrypt/live/tudominio.com/fullchain.pem
+    SSLCertificateKeyFile   /etc/letsencrypt/live/tudominio.com/privkey.pem
+
+    # ── Cabeceras de seguridad ──────────────────────────────────────────
+    # HSTS: obliga HTTPS por 1 año (activar solo cuando HTTPS ya funciona).
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Evita que el navegador "adivine" tipos MIME (defensa XSS).
+    Header always set X-Content-Type-Options "nosniff"
+    # Evita que la web se embeba en iframes de otros sitios (clickjacking).
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Controla qué info de referer se envía a terceros.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # ── Bloqueo de archivos sensibles (defensa en profundidad) ──────────
+    # Aunque estén fuera de public/, por si acaso: nunca servir estos.
+    <FilesMatch "^\.env">
+        Require all denied
+    </FilesMatch>
+
+    # ── Logs ────────────────────────────────────────────────────────────
+    ErrorLog  ${APACHE_LOG_DIR}/barberia-error.log
+    CustomLog ${APACHE_LOG_DIR}/barberia-access.log combined
+</VirtualHost>

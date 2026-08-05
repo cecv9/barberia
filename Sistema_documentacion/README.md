@@ -19,6 +19,7 @@ Sistema_documentacion/
 ├── 06-identidad-visual.md         <- Paleta de colores (tema oscuro) y reglas de UI
 ├── 07-seguridad-correcciones.md   <- Vulnerabilidades corregidas + checklist de seguridad
 ├── 08-activar-canales-externos.md <- Guía paso a paso: activar email y WhatsApp
+├── 09-checklist-produccion.md     <- Endurecimiento antes de salir en vivo (HTTPS, secretos, contraseñas)
 ├── requisitos-diseno/             <- Los 6 documentos originales de diseño
 │   └── barberia-requisitos-diseno6.md  <- CANÓNICO: planificación completa
 └── modulos/                       <- Documentación POR MÓDULO (se crea a medida
@@ -35,6 +36,7 @@ Sistema_documentacion/
 | Solo quieres levantar el sistema | 04 |
 | Vas a escribir un command handler o endpoint | **07** (transacciones, eventos, sesión, CSRF) |
 | Quieres activar los avisos por email o WhatsApp | **08** (guía completa de activación) |
+| Vas a desplegar a producción | **09** (checklist de endurecimiento paso a paso) |
 
 ## Regla de oro para los agentes de IA
 
