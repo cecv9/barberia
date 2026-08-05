@@ -1,0 +1,18 @@
+{
+    "name": "barberia/sistema-agendamiento",
+    "description": "Sistema de agendamiento de citas para barbería - PHP puro con DDD",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Barberia\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

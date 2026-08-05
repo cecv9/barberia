@@ -1,0 +1,214 @@
+/* Sistema Barbería — hoja de estilos base (tema oscuro, paleta del logo)
+   Paleta: fondo #080808 · superficies #181818/#202020 · borde #2a2a2a
+           texto #F0F0F0 · acento #0898C8 (azul) · peligro #F81828 (rojo) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #080808;
+    color: #F0F0F0;
+    line-height: 1.5;
+}
+
+.cabecera {
+    background: #101010;
+    color: #F0F0F0;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.cabecera h1 { font-size: 1.3rem; }
+
+.cabecera nav a {
+    color: #cfd2e3;
+    text-decoration: none;
+    margin-left: 1rem;
+    transition: color 0.15s;
+}
+.cabecera nav a:hover { color: #0898C8; }
+
+.contenido {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.hero {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.hero h2 { margin-bottom: 0.5rem; color: #F0F0F0; }
+
+.boton {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: #0898C8;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.15s;
+}
+.boton:hover { background: #0AB0E8; }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+.boton-secundario { background: #262626; color: #F0F0F0; border: 1px solid #3a3a3a; margin-top: 1.5rem; }
+.boton-secundario:hover { background: #333; }
+.boton-peligro { background: #F81828; color: #fff; margin-top: 1.5rem; }
+.boton-peligro:hover { background: #FF3B48; }
+
+.nota { margin-top: 1rem; color: #9a9a9a; font-size: 0.85rem; }
+
+.pie {
+    text-align: center;
+    padding: 1.5rem;
+    color: #6a6a6a;
+    font-size: 0.85rem;
+}
+
+/* ── Tarjetas y formularios (público) ────────────────────── */
+.tarjeta {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.5rem;
+}
+.formulario label { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; color: #bdbdbd; }
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    background: #101010;
+    color: #F0F0F0;
+}
+.formulario input:focus, .formulario select:focus {
+    outline: 2px solid #0898C866;
+    border-color: #0898C8;
+}
+.form-fila { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.form-fila > div { flex: 1; min-width: 140px; }
+
+.alerta { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid; }
+.alerta-error { background: #2b0d0d; color: #FF8A90; border-color: #5c1515; }
+.alerta-exito { background: #0e2418; color: #7BE8A9; border-color: #1d4a30; }
+
+/* ── Grilla de horarios (doc §9) ─────────────────────────── */
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.slot {
+    padding: 0.6rem 0.25rem;
+    border-radius: 6px;
+    border: 1px solid #3a3a3a;
+    background: #202020;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: center;
+    color: #d0d0d0;
+}
+.slot:disabled { cursor: not-allowed; }
+.slot-disponible { background: #0e2418; border-color: #1d4a30; color: #7BE8A9; }
+.slot-disponible:hover { background: #143a24; }
+.slot-ocupado { background: #2b0d0d; border-color: #5c1515; color: #FF8A90; }
+.slot-bloqueado { background: #1a1a1a; border-color: #2a2a2a; color: #6a6a6a; text-decoration: line-through; }
+.slot-seleccionado {
+    background: #0898C8 !important;
+    border-color: #0898C8 !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+
+/* ── Confirmación de cita ────────────────────────────────── */
+.detalle-cita {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    text-align: left;
+    margin: 1.5rem 0;
+}
+.detalle-cita dt { font-size: 0.78rem; color: #9a9a9a; text-transform: uppercase; }
+.detalle-cita dd { font-weight: 600; color: #F0F0F0; }
+
+.codigo-reserva {
+    background: #0d2430;
+    border: 1px solid #0898C855;
+    color: #7FD4F5;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+}
+.codigo-reserva p { font-size: 0.85rem; color: #7aa7ba; }
+.codigo-reserva strong { font-size: 1.6rem; letter-spacing: 0.2em; }
+
+.acciones-cita { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; }
+.acciones-cita .boton { margin-top: 0; }
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-ok { background: #0e2418; color: #7BE8A9; border: 1px solid #1d4a30; }
+.badge-off { background: #2b0d0d; color: #FF8A90; border: 1px solid #5c1515; }
+
+.oculto { display: none !important; }
+
+.lista-historial { list-style: none; text-align: left; }
+.lista-historial li { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px dashed #2a2a2a; }
+
+.enlace { color: #0898C8; }
+.enlace:hover { color: #0AB0E8; }
+
+/* ── Vista pública (barberos) ────────────────────────────── */
+.grilla-barberos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tarjeta-barbero {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.tarjeta-barbero h3 { color: #F0F0F0; }
+.tarjeta-barbero h4 { margin: 1rem 0 0.4rem; color: #bdbdbd; }
+.lista-servicios { list-style: none; margin-bottom: 1rem; }
+.lista-servicios li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #2a2a2a;
+}
+.lista-servicios .detalle { color: #9a9a9a; font-size: 0.85rem; }
+
+/* ── Mi cuenta (cliente) ────────────────────────────────── */
+.cita-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed #2a2a2a;
+}
+.cita-lista .nota { display: block; margin-top: 0.1rem; }
+.cita-acciones { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }

@@ -1,0 +1,221 @@
+/* Sistema Barbería — panel de administración (tema oscuro, paleta del logo)
+   Paleta: fondo #080808 · superficies #181818/#202020 · borde #2a2a2a
+           texto #F0F0F0 · acento #0898C8 (azul) · peligro #F81828 (rojo) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.panel {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #080808;
+    color: #F0F0F0;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+    width: 230px;
+    background: #101010;
+    color: #F0F0F0;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+    border-right: 1px solid #2a2a2a;
+}
+
+.sidebar h2 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.sidebar .rol { color: #0898C8; font-size: 0.8rem; margin-bottom: 1.5rem; }
+
+.sidebar nav a {
+    display: block;
+    color: #cfd2e3;
+    text-decoration: none;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 0.25rem;
+    transition: background 0.15s;
+}
+.sidebar nav a:hover { background: #202020; color: #fff; }
+.sidebar nav a.activo { background: #0898C8; color: #fff; font-weight: 600; }
+
+.badge-contador {
+    display: inline-block;
+    min-width: 1.3rem;
+    background: #F81828;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 0.05rem 0.35rem;
+    margin-left: 0.4rem;
+}
+
+/* ── Notificaciones (barbero) ───────────────────────────── */
+.notif-titulo { margin: 1rem 0 0.5rem; color: #bdbdbd; }
+.lista-notificaciones { list-style: none; margin-bottom: 1.5rem; }
+.notif {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.notif-no-leida { border-left: 4px solid #0898C8; }
+.notif-leida { opacity: 0.7; }
+.notif p { margin: 0.2rem 0; }
+
+/* ── Contenido ───────────────────────────────────────────── */
+.panel-contenido {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    max-width: 1100px;
+}
+
+.panel-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.panel-cabecera .usuario { display: flex; align-items: center; gap: 1rem; font-weight: 600; }
+
+/* ── Alertas flash ───────────────────────────────────────── */
+.alerta { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid; }
+.alerta-error { background: #2b0d0d; color: #FF8A90; border-color: #5c1515; }
+.alerta-exito { background: #0e2418; color: #7BE8A9; border-color: #1d4a30; }
+
+/* ── Tablas ──────────────────────────────────────────────── */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    margin-bottom: 1rem;
+}
+.tabla th, .tabla td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #262626; }
+.tabla th { background: #202020; font-size: 0.8rem; text-transform: uppercase; color: #9a9a9a; }
+.tabla .col-acciones { white-space: nowrap; width: 1%; }
+.tabla .vacio { text-align: center; color: #6a6a6a; padding: 1.5rem; }
+
+.input-tabla { padding: 0.3rem 0.4rem; border: 1px solid #3a3a3a; border-radius: 4px; background: #101010; color: #F0F0F0; }
+.input-num { width: 80px; }
+
+/* ── Formularios ─────────────────────────────────────────── */
+.formulario label { display: block; font-size: 0.85rem; margin-bottom: 0.25rem; color: #bdbdbd; }
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #101010;
+    color: #F0F0F0;
+}
+.formulario input:focus, .formulario select:focus {
+    outline: 2px solid #0898C866;
+    border-color: #0898C8;
+}
+
+.form-fila { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.form-fila > div { flex: 1; min-width: 140px; }
+
+.tarjeta-form {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.tarjeta-form h2, .tarjeta-form h3 { margin-bottom: 0.75rem; }
+.tarjeta-form h4 { margin: 1rem 0 0.5rem; color: #bdbdbd; }
+
+/* ── Botones ─────────────────────────────────────────────── */
+.boton {
+    display: inline-block;
+    border: none;
+    border-radius: 6px;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    background: #262626;
+    color: #F0F0F0;
+    transition: background 0.15s;
+}
+.boton-primario { background: #0898C8; color: #fff; }
+.boton-primario:hover { background: #0AB0E8; }
+.boton-secundario { background: #262626; color: #F0F0F0; border: 1px solid #3a3a3a; }
+.boton-secundario:hover { background: #333; }
+.boton-peligro { background: #F81828; color: #fff; }
+.boton-peligro:hover { background: #FF3B48; }
+.inline { display: inline; }
+
+.enlace-boton { background: none; border: none; color: #FF8A90; cursor: pointer; text-decoration: underline; font-size: 0.9rem; }
+.enlace { color: #0898C8; }
+.enlace:hover { color: #0AB0E8; }
+
+/* ── Badges ──────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-ok { background: #0e2418; color: #7BE8A9; border: 1px solid #1d4a30; }
+.badge-off { background: #2b0d0d; color: #FF8A90; border: 1px solid #5c1515; }
+
+/* ── Dashboard ───────────────────────────────────────────── */
+.tarjetas { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.tarjeta {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.25rem;
+    flex: 1;
+    min-width: 180px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.tarjeta-numero { display: block; font-size: 2rem; font-weight: 700; color: #0898C8; }
+.tarjeta-etiqueta { color: #9a9a9a; font-size: 0.85rem; }
+.lista-accesos { margin: 0.5rem 0 0 1.2rem; }
+.lista-accesos li { margin-bottom: 0.4rem; }
+.lista-accesos a { color: #0898C8; }
+
+.seccion-titulo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.nota { color: #9a9a9a; font-size: 0.82rem; margin-top: 0.4rem; }
+
+/* ── Login ───────────────────────────────────────────────── */
+body.pagina-login {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #080808;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tarjeta-login {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.tarjeta-login h1 { color: #F0F0F0; margin-bottom: 0.25rem; }
+.tarjeta-login .sub { color: #9a9a9a; margin-bottom: 1.5rem; }
+.tarjeta-login .formulario input { margin-bottom: 1rem; }
+.tarjeta-login .boton { width: 100%; }
