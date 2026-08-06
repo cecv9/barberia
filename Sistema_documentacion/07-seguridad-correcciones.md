@@ -218,6 +218,7 @@ Piezas creadas en esta revisión que **debes usar** al escribir código nuevo:
 | Pieza | Ubicación | Para qué |
 |---|---|---|
 | `Session::start()` | `src/Shared/Infrastructure/Auth/Session.php` | Única forma de arrancar sesión (cookies endurecidas) |
+| `LoginThrottle` | `src/Shared/Infrastructure/Auth/LoginThrottle.php` | Límite de intentos fallidos (staff): 5 / 15 min por IP+email |
 | `TransactionRunnerInterface` | `src/Shared/Application/` | Los casos de uso agrupan escrituras en una transacción sin conocer PDO |
 | `PdoTransactionRunner` | `src/Shared/Infrastructure/Database/` | Implementación MySQL; registrada en el contenedor como `db.transaction` |
 | `EventBusInterface` | `src/Shared/Domain/` | Tipo que deben pedir los handlers en su constructor (no `SimpleEventBus`) |
@@ -446,6 +447,48 @@ propia URL solicitada (no `/index.php`), y el recorte destruía la ruta.
 apunta de verdad al front controller). Ahora el proyecto corre igual bajo
 Apache y bajo `php -S` (recuerda `PHP_CLI_SERVER_WORKERS=4` si vas a probar
 el SSE en local — ver §6.3).
+
+---
+
+### 9.4 Acceso del personal no anunciado + throttle de login (ago 2026)
+
+**Qué estaba mal.** El portal de acceso unificado mostraba pestañas
+Cliente | Personal en `/login`. Cualquier visitante veía la puerta del panel
+(`/panel/login`) y se invitaba a probar fuerza bruta ahí.
+
+**Cómo se corrigió.**
+1. **Separación de UI:** `/login` solo es para clientes (sin pestaña ni enlace
+   al panel). `/panel/login` mantiene la misma estética pero **no se enlaza**
+   desde la web pública. El personal llega por URL directa.
+2. **Throttle de intentos** (`LoginThrottle` en Shared): tras 5 fallos por
+   combinación IP + email en 15 minutos, el login de staff se bloquea con
+   mensaje genérico. El contador vive en archivos temporales del servidor
+   (no en la cookie del atacante). Mensaje de fallo siempre genérico
+   (“Credenciales incorrectas”) para no enumerar emails.
+
+**Archivos:**  
+`src/Shared/Infrastructure/Auth/LoginThrottle.php`,  
+`src/Identity/Infrastructure/Http/Controller/StaffAuthController.php`,  
+`templates/client/login.php`, `templates/admin/login.php`  
+(se eliminó `templates/client/auth-portal.php`).
+
+**Registro completo del rediseño y de esta decisión:**  
+`Sistema_documentacion/10-redisenio-ui-y-seguridad-accesos.md`.
+
+**Regla:** no volver a poner un enlace “Personal / Admin / Panel login” en
+plantillas públicas (`base.php`, home, login cliente, registro).
+
+---
+
+## 10. Checklist de seguridad (complemento UI/accesos)
+
+Antes de mergear cambios de auth o plantillas públicas:
+
+- [ ] ¿Hay algún enlace nuevo a `/panel/login` en la web del cliente? → quitarlo.
+- [ ] ¿Login staff sigue pasando por `LoginThrottle`?
+- [ ] ¿Mensajes de error de staff son genéricos (sin “usuario no existe”)?
+- [ ] ¿CSRF en todos los POST de auth?
+- [ ] ¿`Session::start()` y no `session_start()` suelto?
 
 ---
 

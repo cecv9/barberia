@@ -9,12 +9,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($titulo ?? 'Panel') ?> — Sistema Barbería</title>
+    <title><?= htmlspecialchars($titulo ?? 'Panel') ?> — El Patrón Barbershop</title>
     <link rel="stylesheet" href="/assets/css/panel.css">
+    <link rel="icon" href="/assets/img/logo-el-patron.png" type="image/png">
 </head>
 <body class="panel">
     <aside class="sidebar">
-        <h2>Sistema Barbería</h2>
+        <a class="sidebar-marca" href="/">
+            <img src="/assets/img/logo-el-patron.png" alt="">
+            <span>
+                <span class="marca-nombre">El Patrón</span><br>
+                <span class="marca-sub">Barbershop</span>
+            </span>
+        </a>
         <p class="rol"><?= $usuario ? htmlspecialchars(ucfirst((string) $usuario['role'])) : '' ?></p>
         <nav>
             <?php if (($usuario['role'] ?? '') === 'admin'): ?>

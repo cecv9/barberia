@@ -86,7 +86,11 @@ final class CustomerAuthController
             return Response::redirect('/mi-cuenta');
         }
 
-        return ViewRenderer::render('client/login');
+        // Solo login de cliente: el acceso del personal NO se enlaza aquí
+        // (ver templates/admin/login.php y /panel/login).
+        return ViewRenderer::render('client/login', [
+            'next' => (string) $request->query('next', '/mi-cuenta'),
+        ]);
     }
 
     public function login(Request $request): Response

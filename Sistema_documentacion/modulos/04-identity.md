@@ -67,9 +67,12 @@ src/Identity/
 ### Staff (consolidado aquí)
 | Método | Ruta | Descripción |
 |---|---|---|
-| GET | `/panel/login` | Formulario |
-| POST | `/panel/login` | Email + contraseña contra `users` |
+| GET | `/panel/login` | Formulario de staff — **no se enlaza desde la web pública** |
+| POST | `/panel/login` | Email + contraseña contra `users` + throttle (5 fallos / 15 min) |
 | POST | `/panel/logout` | Cerrar sesión |
+
+> Seguridad: el login de clientes (`/login`) no muestra ni enlaza el acceso del
+> personal. El personal usa la URL directa (favoritos). Ver `07-seguridad` §9.4.
 
 ## Integración con el agendamiento (Scheduling/Booking)
 
@@ -94,20 +97,29 @@ if ($customer !== null) {
 
 ```
 templates/client/
-├── register.php   <- formulario de registro
-├── login.php      <- formulario de login (teléfono o email)
+├── register.php   <- registro (cáscara auth de marca El Patrón)
+├── login.php      <- SOLO login de cliente (sin pestaña ni enlace a staff)
 └── account.php    <- perfil + próximas citas + historial + cerrar sesión
+
+templates/admin/
+└── login.php      <- SOLO login de staff (misma estética; NO enlazado en web pública)
+
+templates/layout/
+└── base.php       <- cabecera con logo El Patrón + nav pública
 ```
+
+Documentación de marca y accesos: `../06-identidad-visual.md`,
+`../10-redisenio-ui-y-seguridad-accesos.md`.
 
 `templates/layout/base.php` muestra en la cabecera según las sesiones activas:
 - Cliente logueado → "Mi cuenta (nombre)" (en vez de Entrar/Registrarse).
-- **Staff logueado (admin o barbero) → enlace "Panel" (→ /panel)** — permite
-  volver al panel desde cualquier página pública sin "quedarse atrapado".
-- Sin sesión → Entrar / Registrarse.
+- **Staff logueado (admin o barbero) → enlace "Panel"** — solo si ya hay
+  sesión de staff (no es un enlace al login del personal).
+- Sin sesión → Entrar (`/login`) / Registrarse. **Nunca** `/panel/login`.
 
-> NOTA de navegación: el dashboard admin enlaza a la vista pública (clientes)
-> en la MISMA pestaña (sin target=_blank) para que el regreso sea predecible
-> vía el enlace "Panel" del header.
+> NOTA de navegación: el dashboard admin puede enlazar a la vista pública
+> en la MISMA pestaña; el regreso al panel es vía el enlace "Panel" del header
+> **cuando ya estás autenticado como staff**.
 
 ## Seguridad
 
@@ -117,6 +129,12 @@ templates/client/
 - CSRF en todos los POST.
 - `CustomerSession::requireAuth()` protege `/mi-cuenta`; el staff sigue
   protegido por el middleware de `/panel` + `StaffSession::requireRole`.
+- **Acceso staff no anunciado:** la web pública no enlaza `/panel/login`.
+- **Throttle staff:** `LoginThrottle` (Shared) — 5 fallos por IP+email en
+  15 minutos bloquean nuevos intentos. Mensaje de fallo siempre genérico
+  (“Credenciales incorrectas”). Ver `../07-seguridad-correcciones.md` §9.4.
+- Open redirect en `next` del login cliente: solo rutas internas
+  (`^/(?![/\\])`).
 
 ## Temporales ELIMINADOS (consolidación)
 
@@ -152,5 +170,12 @@ templates/client/
 
 ## Pendiente
 
-- Nada bloqueante. Queda el panel admin de citas completo (ya tiene lista +
-  reasignación) y detalles de UI menores documentados en módulos previos.
+- Nada bloqueante en Identity.
+- Opcional (documentado en doc 10): URL de staff configurable en `.env`,
+  throttle también en login de cliente, 2FA para admin.
+
+## Referencias
+
+- Marca y accesos: `../06-identidad-visual.md`, `../10-redisenio-ui-y-seguridad-accesos.md`
+- Throttle y hallazgo: `../07-seguridad-correcciones.md` §9.4
+- Arranque y seed: `../04-como-arrancar.md`

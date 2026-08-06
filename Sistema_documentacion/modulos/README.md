@@ -13,8 +13,11 @@ continuar el trabajo sin contexto previo.
 | `01-scheduling-booking.md` | Scheduling / Booking (core) | ✅ Implementado (flujo completo + eventos + reasignación) |
 | `02-barber-management.md` | Barber Management | ✅ Implementado |
 | `03-notification.md` | Notification | ✅ Implementado (parte reactiva + panel del barbero) |
-| `04-identity.md` | Identity / Customer + Staff | ✅ Implementado (registro/login clientes, staff consolidado, invitados) |
+| `04-identity.md` | Identity / Customer + Staff | ✅ Implementado (registro/login clientes, staff consolidado, invitados, throttle staff, accesos separados) |
 | `05-vista-horarios.md` | Vista interactiva de horarios (JS) | ✅ Implementado dentro del módulo 01 (grilla 30 min, 2 fases) |
+
+Documentación transversal de UI/marca (no es un bounded context):  
+`../06-identidad-visual.md` + `../10-redisenio-ui-y-seguridad-accesos.md`.
 
 ## Orden de implementación — ESTADO FINAL
 

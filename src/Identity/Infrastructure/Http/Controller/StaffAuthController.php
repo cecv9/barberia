@@ -6,6 +6,7 @@ namespace Barberia\Identity\Infrastructure\Http\Controller;
 
 use Barberia\Identity\Application\Command\LoginStaffHandler;
 use Barberia\Shared\Infrastructure\Auth\Csrf;
+use Barberia\Shared\Infrastructure\Auth\LoginThrottle;
 use Barberia\Shared\Infrastructure\Auth\StaffSession;
 use Barberia\Shared\Infrastructure\DependencyInjection\Container;
 use Barberia\Shared\Infrastructure\Http\Flash;
@@ -18,8 +19,8 @@ use InvalidArgumentException;
 /**
  * Autenticación del STAFF (admin/barbero) — módulo Identity (regla #21).
  *
- * Consolidado aquí desde BarberManagement (donde vivía como AuthController
- * temporal). Usa el repositorio de User (Identity) y StaffSession (Shared).
+ * Esta pantalla NO se enlaza desde la web pública (clientes). El personal
+ * llega por URL directa (/panel/login). Incluye límite de intentos fallidos.
  *
  * Rutas:
  *  GET  /panel/login  → formulario
@@ -35,6 +36,14 @@ final class StaffAuthController
     private static function homeFor(?string $role): string
     {
         return $role === 'barbero' ? '/panel/barbero/agenda' : '/panel';
+    }
+
+    private static function clientIp(Request $request): string
+    {
+        // Solo confiar en REMOTE_ADDR (sin X-Forwarded-For spoofable sin proxy confiable).
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+
+        return $ip !== '' ? $ip : '0.0.0.0';
     }
 
     public function showLogin(Request $request): Response
@@ -55,19 +64,34 @@ final class StaffAuthController
 
         $email    = trim((string) $request->input('email', ''));
         $password = (string) $request->input('password', '');
+        $ip       = self::clientIp($request);
+        $throttleKey = LoginThrottle::key($ip, $email !== '' ? $email : 'empty');
+
+        if (LoginThrottle::isBlocked($throttleKey)) {
+            $mins = (int) ceil(LoginThrottle::retryAfterSeconds($throttleKey) / 60);
+            Flash::set(
+                'error',
+                'Demasiados intentos fallidos. Espera ' . max(1, $mins) . ' minuto(s) e inténtalo de nuevo.'
+            );
+            return Response::redirect('/panel/login');
+        }
 
         if ($email === '' || $password === '') {
-            Flash::set('error', 'Ingresa email y contraseña.');
+            LoginThrottle::hit($throttleKey);
+            Flash::set('error', 'Credenciales incorrectas.');
             return Response::redirect('/panel/login');
         }
 
         try {
             $user = (new LoginStaffHandler(Container::get('identity.users')))($email, $password);
         } catch (DomainException|InvalidArgumentException $e) {
+            LoginThrottle::hit($throttleKey);
+            // Mensaje genérico: no revelar si el email existe.
             Flash::set('error', 'Credenciales incorrectas.');
             return Response::redirect('/panel/login');
         }
 
+        LoginThrottle::clear($throttleKey);
         StaffSession::login($user);
 
         Flash::set('success', 'Bienvenido, ' . $user['name'] . '.');

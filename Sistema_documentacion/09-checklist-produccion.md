@@ -228,6 +228,9 @@ Marca cada uno en el servidor de producción:
 - [ ] Zona horaria (`APP_TIMEZONE`) coincide con MySQL
 - [ ] Backups de BD configurados
 - [ ] (Recomendado) Suite de tests mínima corriendo
+- [ ] El personal conoce la URL de `/panel/login` (no está en la web pública)
+- [ ] Verificar que `/login` (cliente) **no** muestra enlace a administración
+- [ ] Probar que el throttle de staff sigue activo tras el despliegue
 
 ---
 

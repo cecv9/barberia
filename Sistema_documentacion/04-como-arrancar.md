@@ -17,10 +17,19 @@ esta guía documenta el estado real y cómo recuperarlo si algo cambia.
 ## Acceso
 
 ```
-URL:       http://barberia.local
-Código:    /var/www/html/barberia/   (DocumentRoot: .../public)
-Logs:      /var/log/apache2/barberia-error.log y barberia-access.log
+URL pública:  http://barberia.local
+Login cliente: http://barberia.local/login          (visible en la web)
+Login staff:   http://barberia.local/panel/login    (NO está enlazado en menús públicos;
+                                                    el personal lo usa por favoritos / se lo da el dueño)
+Código:        /var/www/html/barberia/   (DocumentRoot: .../public)
+Logs:          /var/log/apache2/barberia-error.log y barberia-access.log
+Logo:          /assets/img/logo-el-patron.png
 ```
+
+> **Seguridad de accesos:** el login de admin/barbero no se anuncia en la
+> landing ni en “Entrar”. Detalle en `10-redisenio-ui-y-seguridad-accesos.md`
+> y `07-seguridad-correcciones.md` §9.4. Tras 5 intentos fallidos de staff
+> (misma IP + email) en 15 minutos, el login se bloquea temporalmente.
 
 ## Cómo se sirve PHP (importante)
 
@@ -84,11 +93,13 @@ find /var/www/html/barberia -name '*.php' -exec php -l {} \;
 
 ## Credenciales seed
 
-| Rol | Email | Contraseña |
-|---|---|---|
-| Admin | admin@barberia.local | admin123 |
-| Barbero | barbero1@barberia.local | barbero123 |
-| Cliente | cliente@barberia.local | cliente123 |
+| Rol | Email | Contraseña | Dónde iniciar sesión |
+|---|---|---|---|
+| Admin | admin@barberia.local | admin123 | `http://barberia.local/panel/login` |
+| Barbero | barbero1@barberia.local | barbero123 | `http://barberia.local/panel/login` |
+| Cliente | cliente@barberia.local | cliente123 | `http://barberia.local/login` |
+
+> En producción: rotar estas contraseñas (doc 09). No mostrarlas en ninguna plantilla.
 
 ## Si algo no funciona
 

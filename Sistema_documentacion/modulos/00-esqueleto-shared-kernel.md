@@ -28,8 +28,16 @@
 | `src/Shared/Infrastructure/Http/Flash.php` | Mensajes flash de una petición (éxito/error) |
 | `src/Shared/Infrastructure/Auth/StaffSession.php` | Sesión de staff (admin/barbero) + middleware `requireAuth`/`requireRole` |
 | `src/Shared/Infrastructure/Auth/CustomerSession.php` | Sesión de cliente registrado |
-| `src/Shared/Infrastructure/Auth/Csrf.php` | Tokens CSRF para formularios POST |
+| `src/Shared/Infrastructure/Auth/Csrf.php` | Tokens CSRF para formularios POST (rotación al usarse) |
+| `src/Shared/Infrastructure/Auth/Session.php` | Única forma de arrancar sesión (cookies httponly, samesite, secure si HTTPS) |
+| `src/Shared/Infrastructure/Auth/LoginThrottle.php` | Límite de intentos fallidos de login staff (5 / 15 min, por IP+email; archivos en temp del servidor) |
 | `src/Shared/Infrastructure/DependencyInjection/Container.php` | ServiceLocator: el bootstrap registra servicios compartidos (eventBus, repos, read models) |
+| `src/Shared/Application/TransactionRunnerInterface.php` | Transacciones de aplicación (citas) |
+| `src/Shared/Infrastructure/Database/PdoTransactionRunner.php` | Implementación PDO de transacciones |
+
+> UI de marca y accesos: ver `../06-identidad-visual.md` y
+> `../10-redisenio-ui-y-seguridad-accesos.md`. El throttle se usa en
+> `StaffAuthController` (módulo Identity).
 
 ## Configuración y bootstrap
 

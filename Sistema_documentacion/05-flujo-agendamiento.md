@@ -13,6 +13,9 @@ la duración del servicio.
 3. Elegir SERVICIO     (al final; se valida que su duración quepa)
 ```
 
+> La **landing** de bienvenida (`/`, marca El Patrón) resume estos 3 pasos
+> visualmente. Ver `06-identidad-visual.md` y `10-redisenio-ui-y-seguridad-accesos.md`.
+
 ## Validación en dos fases
 
 - **Fase 1 (grilla):** un slot de 30 min está `disponible` si no lo cubre
